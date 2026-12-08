@@ -1,0 +1,130 @@
+/* AI FORGE design tokens — deep midnight glass, restrained violet light. */
+
+:root {
+  color-scheme: dark;
+
+  --bg: #08090f;
+  --bg-deep: #05060a;
+  --bg-elevated: #10101a;
+  --bg-panel: #171522;
+  --bg-panel-soft: #1c1929;
+
+  --violet: #8b5cf6;
+  --violet-bright: #a78bfa;
+  --violet-soft: #c4b5fd;
+  --violet-dim: rgba(139, 92, 246, 0.16);
+  --violet-line: rgba(167, 139, 250, 0.34);
+
+  --text: #f5f5f7;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #71717a;
+
+  --success: #34d399;
+  --error: #f87171;
+  --warning: #fbbf24;
+  --info: #7dd3fc;
+
+  --glass: rgba(24, 22, 36, 0.62);
+  --glass-strong: rgba(26, 24, 39, 0.86);
+  --glass-soft: rgba(24, 22, 36, 0.4);
+  --glass-hover: rgba(42, 38, 60, 0.74);
+  --glass-input: rgba(8, 9, 15, 0.6);
+
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --border-soft: rgba(255, 255, 255, 0.07);
+  --border-violet: rgba(167, 139, 250, 0.34);
+
+  --gloss-line: rgba(255, 255, 255, 0.16);
+  --gloss-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 42%);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.38);
+  --shadow-lg: 0 36px 90px rgba(0, 0, 0, 0.5);
+  --shadow-glow: 0 0 0 1px rgba(167, 139, 250, 0.2), 0 24px 60px rgba(76, 29, 149, 0.26);
+
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-full: 999px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", "Cascadia Code", Consolas, "Liberation Mono", monospace;
+
+  --sidebar-width: 264px;
+  --topbar-height: 72px;
+  --page-max: 1680px;
+  --page-pad: 26px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --speed: 180ms;
+
+  --text-scale: 1;
+  --font-scale: calc(1 * var(--text-scale));
+
+  --z-sidebar: 30;
+  --z-topbar: 24;
+  --z-overlay: 70;
+  --z-toast: 90;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f2f0f9;
+  --bg-deep: #e9e6f3;
+  --bg-elevated: #ffffff;
+  --bg-panel: #fbfaff;
+  --bg-panel-soft: #f4f1fc;
+
+  --violet: #6d3fe0;
+  --violet-bright: #7c4dff;
+  --violet-soft: #4c2a9e;
+  --violet-dim: rgba(109, 63, 224, 0.1);
+  --violet-line: rgba(109, 63, 224, 0.3);
+
+  --text: #14121c;
+  --text-secondary: #565064;
+  --text-tertiary: #7d768c;
+
+  --success: #067a52;
+  --error: #c02626;
+  --warning: #9a6200;
+  --info: #0369a1;
+
+  --glass: rgba(255, 255, 255, 0.66);
+  --glass-strong: rgba(255, 255, 255, 0.88);
+  --glass-soft: rgba(255, 255, 255, 0.44);
+  --glass-hover: rgba(255, 255, 255, 0.86);
+  --glass-input: rgba(255, 255, 255, 0.8);
+
+  --border: rgba(24, 18, 48, 0.12);
+  --border-strong: rgba(24, 18, 48, 0.2);
+  --border-soft: rgba(24, 18, 48, 0.07);
+  --border-violet: rgba(109, 63, 224, 0.32);
+
+  --gloss-line: rgba(255, 255, 255, 0.9);
+
+  --shadow-sm: 0 1px 2px rgba(40, 30, 80, 0.08);
+  --shadow-md: 0 18px 44px rgba(40, 30, 80, 0.12);
+  --shadow-lg: 0 36px 90px rgba(40, 30, 80, 0.18);
+  --shadow-glow: 0 0 0 1px rgba(109, 63, 224, 0.16), 0 24px 60px rgba(109, 63, 224, 0.14);
+}
+
+[data-transparency="reduced"] {
+  --glass: #13111d;
+  --glass-strong: #171522;
+  --glass-soft: #10101a;
+  --glass-hover: #1d1a2b;
+  --glass-input: #0b0c13;
+}
+
+[data-theme="light"][data-transparency="reduced"] {
+  --glass: #ffffff;
+  --glass-strong: #ffffff;
+  --glass-soft: #f7f5fd;
+  --glass-hover: #f1edfc;
+  --glass-input: #ffffff;
+}
