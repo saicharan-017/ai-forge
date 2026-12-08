@@ -98,13 +98,14 @@ export function Sidebar({
         </div>
         <div className="sidebar-timer">
           <Timer size={14} style={{ color: timer.active ? "var(--violet-bright)" : "var(--text-tertiary)" }} />
-          <span>{timer.active ? "Focus session" : "Study timer"}</span>
+          <span>{timer.active ? "Focus session" : timer.seconds > 0 ? "Paused session" : "Study timer"}</span>
           <strong>{formatClock(timer.seconds)}</strong>
           <button
             type="button"
             className="btn btn-ghost btn-icon btn-sm"
             style={{ width: 26, height: 26, minHeight: 26 }}
-            aria-label={timer.active ? "Pause study timer" : "Start study timer"}
+            aria-label={timer.active ? "Pause study timer" : timer.seconds > 0 ? "Resume study timer" : "Start study timer"}
+            title={timer.active ? "Pause study timer" : timer.seconds > 0 ? "Resume study timer" : "Start study timer"}
             onClick={() => (timer.active ? void pauseTimer() : startTimer(todayDay))}
           >
             {timer.active ? <Pause size={13} /> : <Play size={13} />}

@@ -114,6 +114,7 @@ export interface ForgeState {
   startTimer: (dayId: number | null) => void;
   tickTimer: () => void;
   pauseTimer: () => Promise<void>;
+  resetTimer: () => Promise<void>;
   saveDraft: (assessmentId: string, answers: Record<string, unknown>, flagged: string[], startedAt: string, currentIndex: number) => Promise<void>;
   loadDraft: (assessmentId: string) => Promise<{ answers: Record<string, unknown>; flagged: string[]; startedAt: string; currentIndex: number } | null>;
   clearDraft: (assessmentId: string) => Promise<void>;
@@ -751,13 +752,29 @@ export const useForge = create<ForgeState>((set, get) => ({
   startTimer: (dayId) => {
     const state = get();
     if (state.timer.active) return;
+    const now = new Date().toISOString();
+    const paused = state.timer;
+    // Resume the paused session for this day instead of starting over.
+    if (paused.sessionId && paused.startedAt && paused.seconds > 0 && paused.dayId === dayId) {
+      const timer: TimerState = { ...paused, active: true, lastTick: now };
+      set({ timer });
+      writeLocalTimer(timer);
+      const session: StudySession = {
+        id: paused.sessionId,
+        dayId,
+        startedAt: paused.startedAt,
+        seconds: paused.seconds,
+      };
+      void persist(() => getDB().sessions.put(session), get().setStorageError);
+      return;
+    }
     const timer: TimerState = {
       active: true,
       seconds: 0,
       dayId,
       sessionId: makeId(),
-      startedAt: new Date().toISOString(),
-      lastTick: new Date().toISOString(),
+      startedAt: now,
+      lastTick: now,
     };
     const session: StudySession = {
       id: timer.sessionId!,
@@ -804,6 +821,20 @@ export const useForge = create<ForgeState>((set, get) => ({
       sessions: [...get().sessions.filter((item) => item.id !== session.id), session],
     });
     writeLocalTimer(next);
+    get().rebuild();
+  },
+
+  resetTimer: async () => {
+    const timer = get().timer;
+    if (timer.sessionId) {
+      await persist(() => getDB().sessions.delete(timer.sessionId!), get().setStorageError);
+    }
+    const empty: TimerState = { ...EMPTY_TIMER };
+    set({
+      timer: empty,
+      sessions: timer.sessionId ? get().sessions.filter((item) => item.id !== timer.sessionId) : get().sessions,
+    });
+    writeLocalTimer(empty);
     get().rebuild();
   },
 

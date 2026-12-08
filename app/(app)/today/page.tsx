@@ -16,10 +16,11 @@ import {
   Pause,
   Play,
   RefreshCw,
+  RotateCcw,
   Target,
   Timer,
 } from "lucide-react";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { Badge, Button, Callout, CheckLine, GlassCard, PageHeader, ProgressBar, ProgressRing, StatCard, cn } from "@/components/ui";
 import { getLesson } from "@/lib/curriculum";
 import { completionSummary, assessmentIdForDay } from "@/lib/stats";
@@ -38,6 +39,8 @@ export default function TodayPage() {
   const stats = useForge((state) => state.stats);
   const startTimer = useForge((state) => state.startTimer);
   const pauseTimer = useForge((state) => state.pauseTimer);
+  const resetTimer = useForge((state) => state.resetTimer);
+  const [confirmReset, setConfirmReset] = useState(false);
 
   const lesson = getLesson(todayDay);
   const record = progress.find((item) => item.day === todayDay);
@@ -46,6 +49,8 @@ export default function TodayPage() {
   const dueCards = cards.filter((card) => card.dueDate <= todayKey());
   const readingMinutes = lesson ? lesson.sections.reduce((sum, section) => sum + section.minutes, 0) : 0;
   const timerForToday = timer.active && timer.dayId === todayDay;
+  const pausedForToday = !timer.active && timer.dayId === todayDay && timer.seconds > 0;
+  const timerSeconds = timer.active || timer.dayId === todayDay ? timer.seconds : 0;
 
   const readSections = new Set(record?.sections ?? []);
   const nextSection = lesson?.sections.find((section) => !section.optional && !readSections.has(section.id));
@@ -109,22 +114,50 @@ export default function TodayPage() {
                   </div>
                 </div>
                 <span className={cn("runtime-status", timerForToday ? "ready" : "idle")}>
-                  {timer.active ? (timerForToday ? "Studying this day" : "Timer running on another day") : "Paused"}
+                  {timer.active
+                    ? timerForToday
+                      ? "Studying this day"
+                      : "Timer running on another day"
+                    : pausedForToday
+                      ? "Paused"
+                      : "Not started"}
                 </span>
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 16, flexWrap: "wrap" }}>
                 <div className="stat-value" style={{ fontSize: "2rem", fontVariantNumeric: "tabular-nums" }}>
-                  {formatClock(timerForToday || timer.active ? timer.seconds : 0)}
+                  {formatClock(timerSeconds)}
                 </div>
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                  {timer.active && timer.dayId === todayDay ? (
+                  {timerForToday ? (
                     <Button variant="secondary" icon={<Pause size={15} />} onClick={() => void pauseTimer()}>Pause session</Button>
                   ) : (
-                    <Button variant="primary" icon={<Play size={15} />} onClick={() => startTimer(todayDay)} disabled={timer.active}>
-                      {timer.active ? "Timer running elsewhere" : "Start study timer"}
+                    <Button
+                      variant="primary"
+                      icon={<Play size={15} />}
+                      onClick={() => startTimer(todayDay)}
+                      disabled={timer.active}
+                    >
+                      {timer.active ? "Timer running elsewhere" : pausedForToday ? "Resume study timer" : "Start study timer"}
                     </Button>
                   )}
+                  {pausedForToday ? (
+                    <Button
+                      variant="ghost"
+                      icon={<RotateCcw size={14} />}
+                      onBlur={() => setConfirmReset(false)}
+                      onClick={() => {
+                        if (!confirmReset) {
+                          setConfirmReset(true);
+                          return;
+                        }
+                        setConfirmReset(false);
+                        void resetTimer();
+                      }}
+                    >
+                      {confirmReset ? "Confirm reset" : "Reset timer"}
+                    </Button>
+                  ) : null}
                   <Link href="/revision" className="btn btn-ghost"><RefreshCw size={14} /> Revision</Link>
                 </div>
                 {profile ? <span className="muted" style={{ fontSize: "0.72rem" }}>Preferred time: {profile.preferredTime} · {profile.dailyMinutes} min per study day</span> : null}

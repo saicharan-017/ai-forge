@@ -107,6 +107,7 @@ export function LessonReader({ day }: { day: number }) {
     : undefined;
   const assessed = assessmentId ? hasRequiredAttempt(lesson, attempts) : false;
   const timerForDay = timer.active && timer.dayId === day;
+  const timerPausedForDay = !timer.active && timer.dayId === day && timer.seconds > 0;
   const exercisePassed = submissions.some((submission) => submission.exerciseId === lesson.exercise.id && submission.passed);
 
   const onPassed = async (result: RunResult, code: string) => {
@@ -173,7 +174,7 @@ export function LessonReader({ day }: { day: number }) {
               icon={timerForDay ? <Pause size={14} /> : <Play size={14} />}
               onClick={() => (timerForDay ? void pauseTimer() : startTimer(day))}
             >
-              {timerForDay ? `${formatClock(timer.seconds)} · Pause` : "Study timer"}
+              {timerForDay ? `${formatClock(timer.seconds)} · Pause` : timerPausedForDay ? `${formatClock(timer.seconds)} · Resume` : "Study timer"}
             </Button>
           </div>
         </div>

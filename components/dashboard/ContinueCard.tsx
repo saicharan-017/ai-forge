@@ -24,6 +24,7 @@ export function ContinueCard() {
   const complete = summary.sections.ok && summary.practical.ok && summary.assessment.ok;
   const started = Boolean(record && (record.sections.length > 0 || record.practicalDoneAt || record.readAt));
   const timerActive = timer.active && timer.dayId === lesson.day;
+  const timerPaused = !timer.active && timer.dayId === lesson.day && timer.seconds > 0;
 
   return (
     <section className="continue-card" aria-labelledby="continue-title">
@@ -77,7 +78,7 @@ export function ContinueCard() {
           icon={timerActive ? <Pause size={15} /> : <Play size={15} />}
           onClick={() => (timerActive ? void pauseTimer() : startTimer(lesson.day))}
         >
-          {timerActive ? `${formatClock(timer.seconds)} · Pause` : "Study timer"}
+          {timerActive ? `${formatClock(timer.seconds)} · Pause` : timerPaused ? `${formatClock(timer.seconds)} · Resume` : "Study timer"}
         </Button>
       </div>
 

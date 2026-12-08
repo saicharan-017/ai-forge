@@ -68,7 +68,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       },
       {
         id: "action-timer",
-        label: timer.active ? "Pause study timer" : "Start study timer",
+        label: timer.active ? "Pause study timer" : timer.seconds > 0 ? "Resume study timer" : "Start study timer",
         subtitle: "Focus",
         icon: timer.active ? <Pause size={14} /> : <Play size={14} />,
         run: () => (timer.active ? void pauseTimer() : startTimer(todayDay)),
@@ -107,7 +107,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         keywords: "settings preferences data export",
       },
     ];
-  }, [settings.theme, settings.soundEnabled, timer.active, todayDay, updateSettings, startTimer, pauseTimer, router]);
+  }, [settings.theme, settings.soundEnabled, timer.active, timer.seconds, todayDay, updateSettings, startTimer, pauseTimer, router]);
 
   const trimmed = query.trim().toLowerCase();
   const results = useMemo(() => {

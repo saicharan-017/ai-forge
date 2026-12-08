@@ -70,6 +70,7 @@ This checklist tracks what is finished, what is intentionally limited, and what 
 - [x] Calendar, charts, history, achievements, and rail cards moved into a collapsed "More details" drawer
 - [x] Glossy iPhone-style pass: floating frosted sidebar, capsule topbar, pill buttons, larger radii, inset highlights
 - [x] Header 3-line button folds the desktop sidebar to an icon rail and expands it again
+- [x] Study timer pauses without losing elapsed time, resumes the same session, and offers a confirmed reset
 - [x] All other pages remain reachable and unchanged in behaviour
 
 ## Testing
